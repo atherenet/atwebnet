@@ -3,153 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10110f">
-  <meta name="description" content="Logan's personal website: projects, experiments, and notes on technology.">
-  <title>Logan — Personal site</title>
+  <meta name="theme-color" content="#202020">
+  <meta name="description" content="Logan's corner of the internet: projects, notes, experiments, and things worth keeping.">
+  <title>Logan's Vault</title>
   <link rel="stylesheet" href="css/style.css">
-
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="wrap" aria-label="Main navigation">
-      <a class="brand" href="#home">logan<span>.</span></a>
-      <button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks">Menu</button>
-      <div class="navlinks" id="navlinks">
-        <a href="#about">About</a><a href="#projects">Projects</a><a href="#toolkit">Toolkit</a><a href="#notes">Notes</a><a href="#contact">Contact</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Vault navigation">
+      <div class="vault-heading">
+        <div class="vault-mark">L</div>
+        <div class="vault-name"><strong>Logan's Vault</strong><small>PERSONAL KNOWLEDGE BASE</small></div>
+        <button class="icon-button sidebar-close" id="sidebar-close" aria-label="Close sidebar">×</button>
       </div>
-    </nav>
-  </header>
 
-  <main>
-    <div class="wrap hero" id="home">
-      <div>
-        <div class="eyebrow">Personal site / 2026</div>
-        <h1>Curious by<br><span class="dim">default.</span></h1>
-        <p class="lead">Hi, I'm Logan. I'm a student interested in computer science, software development, and understanding how technology works, from the code on screen to the systems underneath.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
-          <a class="button" href="#about">A little about me</a>
+      <div class="side-tools">
+        <span class="side-label">WORKSPACE</span>
+        <button class="tree-item muted-item" data-note="home"><span class="tree-icon">⌂</span> Home</button>
+        <button class="tree-item muted-item" data-note="about"><span class="tree-icon">♙</span> About me</button>
+      </div>
+
+      <div class="file-explorer">
+        <div class="explorer-heading"><span>▾</span> FILE EXPLORER <button class="icon-button" aria-label="More options">···</button></div>
+        <div class="tree-group">
+          <div class="folder-label"><span>▾</span><span class="folder-icon">▰</span> 01 — Projects</div>
+          <button class="tree-item indent" data-note="spy-game"><span class="file-icon">◇</span> Spy deduction game</button>
+          <button class="tree-item indent" data-note="linux"><span class="file-icon">◇</span> Linux environment</button>
+          <button class="tree-item indent" data-note="csharp"><span class="file-icon">◇</span> C# experiments</button>
+          <div class="folder-label"><span>▾</span><span class="folder-icon">▰</span> 02 — Notes</div>
+          <button class="tree-item indent" data-note="learning"><span class="file-icon">◇</span> Learning log</button>
+          <button class="tree-item indent" data-note="ideas"><span class="file-icon">◇</span> Ideas & thoughts</button>
+          <div class="folder-label"><span>▸</span><span class="folder-icon">▰</span> 03 — Resources</div>
         </div>
       </div>
-      <aside class="terminal" aria-label="A small terminal-style introduction">
-        <div class="term-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span style="margin-left:8px">~/about-me</span></div>
-        <div class="term-body">
-          <div><span class="muted"># a few current interests</span></div>
-          <div class="term-line"><b>→</b><span>software development</span></div>
-          <div class="term-line"><b>→</b><span>linux & system customisation</span></div>
-          <div class="term-line"><b>→</b><span>game development</span></div>
-          <div class="term-line"><b>→</b><span>computer science</span></div>
-          <br>
-          <div><span class="green">status</span> <span class="muted">=</span> always_learning</div>
-          <div><span class="green">location</span> <span class="muted">=</span> somewhere_online</div>
-          <div><span class="green">coffee</span> <span class="muted">=</span> optional</div>
-          <br>
-          <div><span class="muted">$</span> <span class="green">keep_building()</span><span class="muted">_</span></div>
-        </div>
-      </aside>
-    </div>
 
-    <section id="about">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="kicker">01 / About</div><h2>A work in progress.<br>In the best way.</h2></div>
-          <p class="section-note">A little context on what I do, what I like, and what I'm figuring out.</p>
-        </div>
-        <div class="about-grid">
-          <div class="about-copy">
-            <p>I'm currently exploring the world of computing through school projects, personal experiments, and plenty of time spent figuring out why something doesn't work.</p>
-            <p>I enjoy the process of taking an idea and turning it into something usable. That might mean building a small game, writing an application, or customising my Linux desktop until it feels just right.</p>
-            <p>This site is a place to collect those projects, document what I learn, and keep track of where I'm heading. It's not a finished résumé. It's a snapshot of the process.</p>
+      <div class="sidebar-bottom">
+        <div class="status-line"><span class="status-dot"></span> All changes saved</div>
+        <div class="vault-footer"><span>⚙ Settings</span><span>⌘ P</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="app-topbar">
+        <button class="icon-button sidebar-open" id="sidebar-open" aria-label="Open sidebar">☰</button>
+        <div class="breadcrumbs"><span>Logan's Vault</span><span class="crumb-sep">/</span><strong id="breadcrumb-current">Home</strong></div>
+        <div class="topbar-right"><span class="sync-indicator">●</span><span>Personal</span></div>
+      </header>
+
+      <div class="tab-bar">
+        <div class="tab active"><span class="tab-icon">✎</span><span id="tab-title">Home.md</span><button class="tab-close" aria-label="Close tab">×</button></div>
+        <div class="tab-spacer"></div>
+        <span class="view-label">READING VIEW</span>
+      </div>
+
+      <div class="content-scroll">
+        <article class="note-content" id="note-content">
+          <div class="note-meta"><span class="meta-dot"></span> PERSONAL NOTE <span class="meta-divider">·</span> LAST UPDATED DEC 2026</div>
+          <h1>Hey, I'm Logan<span class="title-period">.</span></h1>
+          <p class="subtitle">A small corner of the internet for things I'm building, learning, and thinking about.</p>
+
+          <div class="callout">
+            <div class="callout-icon">✦</div>
+            <div><strong>Currently exploring</strong><p>Computer science, software development, Linux, and the occasional rabbit hole.</p></div>
           </div>
-          <div class="facts">
-            <div class="fact"><span>Currently learning</span><strong>C# · Python · CS</strong></div>
-            <div class="fact"><span>Building with</span><strong>Godot · Linux</strong></div>
-            <div class="fact"><span>Daily environment</span><strong>Arch · Hyprland</strong></div>
-            <div class="fact"><span>Interested in</span><strong>Systems · Software</strong></div>
+
+          <h2 id="welcome">A little about this place</h2>
+          <p>Think of this website as a public notebook. Part portfolio, part collection of interests, and part home base on the internet.</p>
+          <p>I'm interested in how things work beneath the surface. I like taking an idea, pulling it apart, and slowly turning it into something useful. Sometimes that means writing code. Sometimes it means configuring a desktop environment. Sometimes it means spending far too long tracking down one tiny bug.</p>
+
+          <h2 id="currently">Currently</h2>
+          <div class="info-grid">
+            <div class="info-card"><span class="info-icon purple">⌘</span><div><small>LEARNING</small><strong>C# · Python · Computer science</strong></div></div>
+            <div class="info-card"><span class="info-icon orange">⚒</span><div><small>BUILDING</small><strong>Godot projects · Small tools</strong></div></div>
+            <div class="info-card"><span class="info-icon green">⌁</span><div><small>RUNNING</small><strong>Arch Linux · Hyprland</strong></div></div>
+            <div class="info-card"><span class="info-icon blue">✧</span><div><small>INTERESTED IN</small><strong>Systems · Software · Design</strong></div></div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="projects">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="kicker">02 / Selected work</div><h2>Things I've made<br>and tinkered with.</h2></div>
-          <p class="section-note">A few projects and experiments. The descriptions are starting points, ready for screenshots and links.</p>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <div class="card-top"><span>01 / GAME DEVELOPMENT</span><span>↗</span></div>
-            <h3>Spy deduction game</h3>
-            <p>A Godot strategy game built around navigating a city, gathering information, and avoiding an opponent. Includes map movement and pathfinding.</p>
-            <div class="tags"><span class="tag">Godot 4</span><span class="tag">GDScript</span><span class="tag">Pathfinding</span></div>
-          </article>
-          <article class="card">
-            <div class="card-top"><span>02 / DESKTOP</span><span>↗</span></div>
-            <h3>Linux environment</h3>
-            <p>A customised desktop setup focused on a minimal workflow, keyboard-driven navigation, and a cohesive visual style.</p>
-            <div class="tags"><span class="tag">Arch Linux</span><span class="tag">Hyprland</span><span class="tag">Quickshell</span></div>
-          </article>
-          <article class="card">
-            <div class="card-top"><span>03 / APPLICATIONS</span><span>↗</span></div>
-            <h3>C# experiments</h3>
-            <p>Small application projects exploring interfaces, event-driven programming, and how to organise code into maintainable pieces.</p>
-            <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">WinForms</span></div>
-          </article>
-          <article class="card">
-            <div class="card-top"><span>04 / THIS WEBSITE</span><span>↗</span></div>
-            <h3>A home on the web</h3>
-            <p>This site itself: a lightweight, responsive website designed to live on GitHub Pages and grow alongside my work.</p>
-            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
+          <h2 id="jump-in">Explore the vault</h2>
+          <p>Pick a note from the file explorer, or start with one of these:</p>
+          <div class="link-list">
+            <button class="note-link" data-note="spy-game"><span class="link-file">◇</span><span><strong>Spy deduction game</strong><small>A Godot project about strategy and pathfinding.</small></span><span class="link-arrow">↗</span></button>
+            <button class="note-link" data-note="linux"><span class="link-file">◇</span><span><strong>Linux environment</strong><small>A keyboard-driven desktop shaped around my workflow.</small></span><span class="link-arrow">↗</span></button>
+            <button class="note-link" data-note="learning"><span class="link-file">◇</span><span><strong>Learning log</strong><small>Things I've figured out, and things still in progress.</small></span><span class="link-arrow">↗</span></button>
+          </div>
 
-    <section id="toolkit">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="kicker">03 / Toolkit</div><h2>Tools of the trade.</h2></div>
-          <p class="section-note">Technologies I use or am learning. This list will change over time.</p>
-        </div>
-        <div class="stack">
-          <div class="stack-box"><h3>Languages</h3><p>C#<br>Python<br>GDScript<br>HTML / CSS / JavaScript</p></div>
-          <div class="stack-box"><h3>Development</h3><p>Godot<br>Git & GitHub<br>Visual Studio / VS Code<br>Linux CLI</p></div>
-          <div class="stack-box"><h3>Environment</h3><p>Arch Linux<br>Hyprland<br>Quickshell<br>Fish shell</p></div>
-        </div>
+          <div class="end-mark">✳</div>
+        </article>
       </div>
-    </section>
 
-    <section id="notes">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="kicker">04 / Field notes</div><h2>Things worth writing down.</h2></div>
-          <p class="section-note">Short write-ups about projects, problems solved, and ideas I'm exploring.</p>
-        </div>
-        <div class="notes">
-          <a class="note" href="#contact"><strong>What I like about tinkering with Linux</strong><small>IDEA / 01</small></a>
-          <a class="note" href="#contact"><strong>Making pathfinding work in a game</strong><small>IDEA / 02</small></a>
-          <a class="note" href="#contact"><strong>What a school project taught me about scope</strong><small>IDEA / 03</small></a>
-          <a class="note" href="#contact"><strong>Learning by breaking and fixing things</strong><small>IDEA / 04</small></a>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="wrap">
-        <div class="contact">
-          <div><div class="kicker">05 / Contact</div><h2>Have something in mind?</h2><p>I'm always interested in learning about interesting projects and ideas.</p></div>
-          <!-- Replace the placeholder links below with your own public profiles. -->
-          <a class="button primary" href="https://github.com/" target="_blank" rel="noreferrer">GitHub profile ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="wrap">
-    <span>© <span id="year">2026</span> Logan. Built with curiosity.</span>
-    <span>HTML / CSS / a little JS <span class="accent">✳</span></span>
-  </footer>
-  <script src="js/main.js" defer></script>
+      <footer class="statusbar">
+        <div><span>⌁</span> Logan's Vault <span class="status-separator">|</span> 1 note open</div>
+        <div><span>100%</span><span>UTF-8</span><span>Markdown</span></div>
+      </footer>
+    </main>
+  </div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 </body>
 </html>
